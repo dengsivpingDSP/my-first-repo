@@ -1,0 +1,16 @@
+name: Daily price check
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 1 * * *'
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show price log
+        run: |
+          echo "Today is $(date)"
+          cat prices/2026-12.csv
